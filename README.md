@@ -1,12 +1,14 @@
 # MediPredict AI
 
-### An Explainable Machine Learning Platform for Multi-Disease Risk Screening
+### An Explainable Machine Learning Platform for Multi-Disease Screening
 
-MediPredict AI is an independent machine learning portfolio project that explores predictive modelling for diabetes, heart disease, and chronic kidney disease using Python, Scikit-learn, XGBoost, and Explainable AI.
+MediPredict AI is an independent machine learning portfolio project that demonstrates predictive modelling for **Diabetes, Heart Disease, and Chronic Kidney Disease (CKD)** using Python, Scikit-learn, XGBoost, and Explainable AI.
 
-The project demonstrates an end-to-end machine learning workflow, including data preprocessing, model comparison, evaluation, interpretability, model packaging, and automated testing.
+The project demonstrates an end-to-end machine learning workflow, from data preprocessing and model evaluation to explainability, model packaging, automated testing, and interactive deployment through Streamlit.
 
-> **Disclaimer:** This is an educational and research demonstration only. Predictions are not medical diagnoses, clinical recommendations, or a substitute for professional medical advice.
+It provides three interactive screening modules and downloadable PDF reports containing model outputs and user-entered input parameters.
+
+> **Disclaimer:** MediPredict AI is an educational and research demonstration only. Its predictions are not medical diagnoses, clinical recommendations, or a substitute for professional medical advice.
 
 ## Supported Disease Modules
 
@@ -16,40 +18,58 @@ The project demonstrates an end-to-end machine learning workflow, including data
 | Heart Disease | Random Forest | 85.25% | 0.9416 |
 | Chronic Kidney Disease | Random Forest | 98.75% | 0.9993 |
 
-These metrics are based on the respective held-out test sets. Performance may not generalize to other populations or clinical settings.
+These metrics are based on the respective held-out test datasets. Performance may not generalize to other populations or clinical settings.
+
+## Key Features
+
+- Three independent machine learning screening modules.
+- Interactive Streamlit application.
+- Trained ML pipelines integrated into a common prediction interface.
+- Model performance dashboard.
+- SHAP-based feature importance and explainability analysis.
+- Input validation and prediction error handling.
+- Downloadable PDF reports for Diabetes, Heart Disease, and CKD.
+- PDF reports include model classification, positive-class model score, algorithm, report date, input parameters, and disclaimers.
+- Automated prediction and validation tests using Pytest.
 
 ## Machine Learning Workflow
 
-- Dataset acquisition and exploration
-- Data quality and missing-value analysis
-- Feature identification and preprocessing
-- Stratified training, validation, and test splits
-- Logistic Regression, Random Forest, and XGBoost comparison
-- Model evaluation using accuracy, precision, recall, F1-score, ROC-AUC, and PR-AUC
-- Feature importance analysis
-- Explainable AI using SHAP
-- Final model pipeline packaging using Joblib
-- Common prediction module for all three diseases
-- Input validation and automated testing using Pytest
+1. Dataset acquisition and exploration.
+2. Data quality and missing-value analysis.
+3. Feature identification and preprocessing.
+4. Training, validation, and test splits.
+5. Logistic Regression, Random Forest, and XGBoost model comparison.
+6. Evaluation using accuracy, precision, recall, F1-score, ROC-AUC, and PR-AUC.
+7. Feature importance analysis.
+8. Explainable AI using SHAP.
+9. Final model pipeline packaging using Joblib.
+10. Common prediction module for all three diseases.
+11. Interactive Streamlit application development.
+12. PDF report generation using ReportLab.
+13. Automated testing using Pytest.
 
 ## Technology Stack
 
-- **Programming:** Python
-- **Data Analysis:** NumPy, Pandas
-- **Visualization:** Matplotlib, Seaborn, Plotly
-- **Machine Learning:** Scikit-learn, XGBoost
-- **Explainable AI:** SHAP
-- **Model Packaging:** Joblib
-- **Testing:** Pytest
-- **Development:** JupyterLab, VS Code
+| Category | Technologies |
+|---|---|
+| Programming | Python |
+| Data Analysis | Pandas, NumPy |
+| Visualization | Matplotlib, Seaborn, Plotly |
+| Machine Learning | Scikit-learn, XGBoost |
+| Explainable AI | SHAP |
+| Model Packaging | Joblib |
+| Web Application | Streamlit |
+| PDF Generation | ReportLab |
+| Testing | Pytest |
+| Development | JupyterLab, VS Code |
 
 ## Dataset Sources
 
-| Disease | Dataset | UCI ID |
-|---|---|---:|
-| Diabetes | CDC Diabetes Health Indicators | 891 |
-| Heart Disease | Cleveland Heart Disease | 45 |
-| Kidney Disease | Chronic Kidney Disease | 336 |
+| Disease | Dataset | UCI ID | Records | Features |
+|---|---|---:|---:|---:|
+| Diabetes | CDC Diabetes Health Indicators | 891 | 253,680 | 21 |
+| Heart Disease | Cleveland Heart Disease | 45 | 303 | 13 |
+| Kidney Disease | Chronic Kidney Disease | 336 | 400 | 24 |
 
 Datasets are obtained from the UCI Machine Learning Repository. Refer to the original dataset documentation for source details, licensing, and usage conditions.
 
@@ -83,48 +103,117 @@ MediPredict_AI_Portfolio/
 ├── tests/
 │   └── test_predictions.py
 │
+├── app.py
 ├── README.md
 ├── requirements.txt
 └── .gitignore
 ```
 
-## Installation
+## Installation and Setup
 
-Clone the repository and navigate to the project directory.
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/balagan1305/MediPredict_AI_Portfolio.git
+
 cd MediPredict_AI_Portfolio
 ```
 
-Create and activate a virtual environment:
+### 2. Create a virtual environment
 
 ```bash
 python -m venv venv
+```
+
+### 3. Activate the environment
+
+macOS / Linux:
+
+```bash
 source venv/bin/activate
 ```
 
-Install dependencies:
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### 4. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-**Note:** The three trained model pipeline artifacts are included in the repository under the `models/` directory. Raw datasets and virtual environment files are excluded from Git.
+The trained model pipeline artifacts are included in the repository under the `models/` directory.
 
-## Run the Prediction Module
+Raw datasets and virtual environment files are excluded from Git.
+
+## Run the Streamlit Application
+
+Start the application using:
 
 ```bash
-python src/models/predict.py
+streamlit run app.py
 ```
 
+Open the local URL displayed in the terminal, normally:
+
+```text
+http://localhost:8501
+```
+
+## Application Modules
+
+The Streamlit application includes:
+
+| Module | Description |
+|---|---|
+| Home | Project overview and workflow |
+| Diabetes Screening | Diabetes model prediction interface |
+| Heart Disease Screening | Heart disease model prediction interface |
+| Kidney Disease Screening | CKD model prediction interface |
+| Model Performance | Model evaluation metrics |
+| About & Limitations | Dataset details and responsible-use information |
+
+### PDF Report Generation
+
+Each screening module provides a downloadable PDF report.
+
+Reports contain:
+
+- Report date and screening module.
+- Model classification.
+- Positive-class model score.
+- Selected machine learning algorithm.
+- User-entered input parameters.
+- Important educational and medical disclaimers.
+
+PDF generation is implemented using ReportLab.
+
+**Important:** The model score is not a calibrated medical probability and must not be interpreted as a diagnosis or clinical risk.
+
 ## Run Automated Tests
+
+Execute:
 
 ```bash
 pytest -v
 ```
 
-The current automated test suite contains 10 tests covering model loading, disease predictions, input validation, and DataFrame input.
+The current automated test suite contains **10 tests**, covering:
+
+- Model loading.
+- Diabetes prediction.
+- Heart disease prediction.
+- Kidney disease prediction.
+- Missing and unexpected feature validation.
+- Invalid disease handling.
+- Multiple-record rejection.
+- Invalid numerical input.
+- DataFrame input acceptance.
+
+Latest test result: **10 passed**.
 
 ## Important Dataset Limitations
 
@@ -133,22 +222,28 @@ The current automated test suite contains 10 tests covering model loading, disea
 - The kidney disease dataset contains only 400 records and has substantial missing values.
 - The kidney model's high test performance may be dataset-specific.
 - External validation and further investigation are necessary before any real-world application.
+- None of the models is clinically validated.
 
 ## Project Status
 
-**Completed:**
-- Data preprocessing and exploratory analysis for all three disease modules.
-- Model training, comparison, and held-out test evaluation.
+**Completed**
+
+- Data preprocessing and exploratory analysis.
+- Model training, comparison, and evaluation.
 - SHAP-based explainability.
-- Final model pipeline packaging.
+- Model pipeline packaging.
 - Common prediction module.
+- Interactive Streamlit application.
+- Three disease screening interfaces.
+- Model performance dashboard.
+- Downloadable PDF reports.
 - Automated testing: 10/10 tests passed.
 
-**Planned:**
-- Interactive Streamlit dashboard.
-- User-friendly prediction interface.
-- Downloadable PDF reports.
-- Further validation and deployment preparation.
+**Future Improvements**
+
+- Further model validation using independent datasets.
+- Additional explainability and model monitoring.
+- Deployment preparation and accessibility improvements.
 
 ## Author
 
@@ -156,3 +251,10 @@ The current automated test suite contains 10 tests covering model loading, disea
 
 B.Tech – Artificial Intelligence and Data Science
 
+GitHub: https://github.com/balagan1305
+
+Project Repository: https://github.com/balagan1305/MediPredict_AI_Portfolio
+
+---
+
+*Developed as an independent educational and research portfolio project.*
