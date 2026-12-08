@@ -93,7 +93,7 @@ MediPredict_AI_Portfolio/
 Clone the repository and navigate to the project directory.
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/balagan1305/MediPredict_AI_Portfolio.git
 cd MediPredict_AI_Portfolio
 ```
 
@@ -110,7 +110,7 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-**Note:** The trained model artifacts are currently maintained locally and excluded from Git. They must be made available in the `models/` directory before running predictions.
+**Note:** The three trained model pipeline artifacts are included in the repository under the `models/` directory. Raw datasets and virtual environment files are excluded from Git.
 
 ## Run the Prediction Module
 
